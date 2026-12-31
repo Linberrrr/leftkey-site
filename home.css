@@ -1,0 +1,162 @@
+/* Home page only. support.html and privacy.html use style.css. */
+@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(fonts/barlow-500.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-600.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(fonts/barlow-700.woff2) format("woff2")}
+/* Holds only the Chinese characters this page uses. New ones fall back to the font of the device. */
+@font-face{font-family:"LeftKey TC";font-weight:500 700;font-display:swap;src:url(fonts/noto-sans-tc-leftkey.woff2) format("woff2");unicode-range:U+2E80-9FFF,U+FF00-FFEF}
+
+/* The chosen paint. home.js changes these; the defaults are Guards Red. */
+:root{
+  --p:#C3161C;            /* paint */
+  --on:#fff;--oo:#0E0E10; /* text on the paint, and text on that text color */
+  --b:#C3161C;            /* buttons inside the app screens */
+  --fon:none;--fbon:none; /* turn the white text of the screens dark on light paints */
+  --key:#fff;             /* key blade */
+  --cut:#0E0E10;--cuton:#fff; /* cutter */
+  --g:#F5F5F2;--t:#0E0E10;/* ground and text of the log */
+  --pg:#0E0E10;           /* ground of the price section */
+  --ring:transparent;--ring0:transparent;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#0E0E10;color:var(--on);font:500 18px/1.55 Barlow,"LeftKey TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+html[lang=en] [lang=zh-Hant],html[lang=zh-Hant] [lang=en]{display:none!important}
+a{color:inherit}a:hover{opacity:.8}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,p,ul{margin:0}
+h1,h2{font-weight:700}
+h1 [lang=zh-Hant],h2 [lang=zh-Hant]{word-break:keep-all;letter-spacing:0}
+.wide{max-width:1240px;margin:0 auto;padding-left:24px;padding-right:24px}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:8px 26px;border-radius:10px;background:var(--on);color:var(--oo);font-size:19px;font-weight:700;line-height:1.2;text-decoration:none}
+
+/* 1. Paint picker */
+.pick{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:690px;min-height:clamp(690px,100svh,960px);container-type:inline-size;background:var(--p)}
+.sweep,.flake{position:absolute;inset:0;width:100%;height:100%}
+.sweep{background:var(--p)}
+.shine{position:absolute;inset:0 0 0 auto;width:30%;opacity:0;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.25));border-right:3px solid rgba(255,255,255,.7)}
+.flake{opacity:0;transition:opacity .4s .3s}
+.panel{position:absolute;top:0;left:50%;width:100%;height:100%;min-width:1280px;transform:translateX(-50%)}
+.top{position:relative;width:100%;display:flex;align-items:center;gap:28px;padding-top:20px;padding-bottom:20px}
+.top a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+.top .logo{gap:12px;margin-right:auto;font-size:24px;font-weight:700}
+.top button{min-height:44px;padding:0 16px;border:2px solid currentColor;border-radius:8px;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+.choose{position:relative;flex:1;width:100%;display:flex;flex-direction:column;padding-top:14px;padding-bottom:34px;transition:color .12s .36s}
+.choose h1{font-size:clamp(31px,4vw,50px);line-height:1.05;letter-spacing:-.01em}
+.choose .lead{margin-top:10px;max-width:40em;line-height:1.45;text-wrap:pretty}
+.name{margin-top:auto;padding-top:28px}
+.name b{display:block;font-weight:700;font-size:min(148px,calc((100cqw - 48px)/(var(--n1,10)*.53)));line-height:.95;letter-spacing:-.03em}
+.name p{margin-top:10px;font-size:17px;font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums}
+.strip{display:flex;align-items:flex-end;gap:5px;height:128px;margin:22px 0}
+.strip button{flex:1 1 0;min-width:0;height:98px;padding:0;border:2px solid rgba(255,255,255,.85);border-radius:9px;box-shadow:0 0 0 1px rgba(14,14,16,.4);cursor:pointer;transition:flex-grow .45s cubic-bezier(.3,1.2,.4,1),height .45s cubic-bezier(.3,1.2,.4,1),transform .3s}
+.strip button:hover{height:112px}
+.strip button[aria-pressed=true]{flex-grow:2.8;height:128px}
+.choose .btn{align-self:flex-start;min-height:54px;padding:8px 22px;font-size:18px}
+
+/* 2. The key */
+.keysec{background:var(--p)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 286px;column-gap:48px;padding-top:44px;padding-bottom:72px}
+.hero h2{grid-column:1;grid-row:1;margin-top:26px;font-size:clamp(42px,4.9vw,62px);line-height:1;letter-spacing:-.02em;text-wrap:balance}
+.hero .text{grid-column:1;grid-row:2;padding-top:18px}
+.hero .text p{margin-bottom:22px;max-width:36em;font-size:20px;line-height:1.45;text-wrap:pretty}
+.get{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;font-size:16px}
+.mach{grid-column:1/-1;grid-row:3;position:relative;margin:0 calc(50% - 50vw)}
+.mach>svg{display:block;overflow:visible}
+.mach text{font-weight:700;font-variant-numeric:tabular-nums}
+.chips{opacity:0}[data-cut="1"] .chips{opacity:1}.chips rect{animation:chip .5s linear infinite}
+.drag{display:flex;align-items:center;gap:18px;max-width:760px;padding-top:10px}
+.drag label{flex:none;font-weight:600}
+.drag button{flex:none;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:10px;background:var(--on);color:var(--oo);cursor:pointer}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:grab}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:color-mix(in srgb,var(--on) 55%,transparent)}
+input[type=range]::-moz-range-track{height:4px;background:color-mix(in srgb,var(--on) 55%,transparent)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-14px;border:0;border-radius:6px;background:var(--on)}
+input[type=range]::-moz-range-thumb{width:32px;height:32px;border:0;border-radius:6px;background:var(--on)}
+
+/* Phones. Each screen is a cut-out over the paint, plus a layer with its white text. --s: how far down the paint reaches. */
+.phone{padding:9px;border-radius:42px;background:#0E0E10;box-shadow:0 0 0 2px var(--ring)}
+.hero .phone{grid-column:2;grid-row:1/4;align-self:start;z-index:2;width:286px;margin-top:12px;padding:10px;box-shadow:0 0 0 2px var(--ring0)}
+.sc{position:relative;overflow:hidden;aspect-ratio:716/1434;border-radius:33px;background:var(--b)}
+.sc>i{position:absolute;inset:0 0 auto;height:var(--s);background:var(--p)}
+.sc img{position:absolute;inset:0;width:100%;height:100%}
+.sc .m1{clip-path:inset(0 0 calc(100% - var(--s)) 0);filter:var(--fon)}
+.sc .m2{clip-path:inset(var(--s) 0 0 0);filter:var(--fbon)}
+.stack{position:relative;overflow:hidden;aspect-ratio:716/1434;border-radius:32px;background:#F5F5F2}
+.stack .sc{position:absolute;inset:0;border-radius:0;opacity:0;transform:translateY(40px);transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.stack .sc.past{transform:translateY(-24px)}
+.stack .sc.now{opacity:1;transform:none}
+
+/* 3. What it logs. --z: depth of the notch, --w: how far the line reaches into it */
+.log{background:var(--g);color:var(--t)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);max-width:1240px;margin:0 auto;--k:1;--y:302px}
+.spine{grid-column:2;grid-row:1;position:relative;z-index:1;margin:-1px 0 -2px;background:var(--p);--c:calc(var(--z)*var(--k)*1px);--h:calc(13px*var(--k));clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 calc(var(--y) + var(--h) + var(--c)),var(--c) calc(var(--y) + var(--h)),var(--c) calc(var(--y) - var(--h)),0 calc(var(--y) - var(--h) - var(--c)))}
+.row .text{grid-column:1;grid-row:1;padding:266px 40px 0 24px}
+.miles{display:flex;align-items:center;gap:16px;font-size:60px;font-weight:700;line-height:72px;font-variant-numeric:tabular-nums}
+.miles i{flex:1;height:2px;margin-right:calc(-38px - var(--z)*1px);background:currentColor}
+.row h2{margin:6px 0 12px;font-size:34px;line-height:1.15}
+.row p{max-width:27em}
+.shot{grid-column:3;grid-row:1;position:relative;padding:56px 24px 56px 56px}
+.shot .phone{width:300px;max-width:100%}
+.pop{position:absolute;overflow:hidden;border-radius:14px;background:#fff;box-shadow:0 18px 40px rgba(14,14,16,.28)}
+.pop img,.pop .sc{position:absolute;height:auto;max-width:none;border-radius:0}
+.pop5{left:200px;top:268px;width:330px;height:82px}.pop5 img{width:340px;left:-12px;top:-274px}
+.pop3{left:220px;top:220px;width:190px;height:252px}.pop3 img{width:804px;left:-74px;top:-721px}
+.pop6{left:210px;top:388px;width:300px;height:100px;background:#F5F5F2}.pop6 img{width:470px;left:0;top:-580px}
+.pop4{left:180px;top:400px;width:350px;height:118px}.pop4 img{width:370px;left:-14px;top:-468px}
+.pop7{left:180px;top:306px;width:350px;height:98px}.pop7 .sc{width:372px;left:-12px;top:-349px}.pop7 .sc img{width:100%;height:100%;left:0;top:0}
+html[lang=zh-Hant] .pop4{height:102px}html[lang=zh-Hant] .pop4 img{top:-458px}html[lang=zh-Hant] .pop7 .sc{top:-342px}
+
+/* 4. Price, last call, footer */
+.price{background:var(--pg);color:var(--g)}
+.price .wide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:48px 64px;align-items:end;padding-top:88px;padding-bottom:88px}
+.price h2{font-size:clamp(40px,5vw,60px);line-height:1.05;text-wrap:balance}
+.price p{margin-top:18px;max-width:28em;font-size:20px}
+.price ul{padding:0;list-style:none;font-size:24px;font-weight:600;line-height:1.3}
+.price li{padding:16px 0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.price li:last-child{border-bottom:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.start{background:var(--p)}
+.start .wide{display:flex;flex-wrap:wrap;align-items:center;gap:32px 72px;padding-top:72px;padding-bottom:72px}
+.start .wide>div{flex:1 1 320px}
+.start h2{margin-bottom:24px;font-size:clamp(40px,5.6vw,68px);line-height:1.02;text-wrap:balance}
+footer{background:#0E0E10;color:#D6D6D2;border-top:1px solid #3A3A40;font-size:15px}
+footer .wide{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 48px;padding-top:36px;padding-bottom:44px}
+footer p{flex:1 1 420px;max-width:46em}
+footer nav{display:flex;flex-wrap:wrap;gap:0 24px}
+footer nav a{display:flex;align-items:center;min-height:44px}
+html[lang=zh-Hant] :is(h1,h2){line-height:1.14}
+
+/* Motion: every animation starts from its hidden state, so nothing stays hidden without it */
+.on .spine{animation:cut .8s .15s cubic-bezier(.5,0,.2,1) both}
+.on .shot{animation:side .8s .25s cubic-bezier(.2,.8,.2,1) both}
+.on .pop{animation:pop .7s .75s cubic-bezier(.2,1.3,.4,1) both}
+.on .text{animation:rise .6s .1s both}
+.on .turn{animation:turn 1.4s cubic-bezier(.6,0,.2,1) both}
+@keyframes cut{from{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 calc(var(--y) + 1px),0 var(--y),0 var(--y),0 calc(var(--y) - 1px))}}
+@keyframes side{from{transform:translateX(90px);opacity:0}}
+@keyframes rise{from{transform:translateY(28px);opacity:0}}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@keyframes chip{to{transform:translate(var(--dx),var(--dy)) rotate(200deg);opacity:0}}
+@keyframes turn{0%,30%{transform:rotate(-90deg)}100%{transform:none}}
+
+@media(max-width:1180px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero .mach{grid-row:2}
+  .hero .text{grid-row:3;padding-top:26px}
+  .hero .phone{grid-column:1;grid-row:4;justify-self:center}
+  .row{grid-template-columns:44px minmax(0,1fr);--k:.5;--y:92px}
+  .spine{grid-column:1;grid-row:1/3;transform:scaleX(-1)}
+  .row .text{grid-column:2;padding:58px 20px 0 22px}
+  .shot{grid-column:2;grid-row:2;padding:28px 20px 64px 22px}
+  .miles i{display:none}
+  .pop{left:6px;transform:scale(.87);transform-origin:0 0}
+  .pop3{left:140px}
+}
+@media(max-width:760px){
+  .top .menu{display:none}
+  .name b{font-size:min(64px,calc((100cqw - 48px)/(var(--n2,6)*.58)))}
+  .name b span{display:block}
+  .strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;height:auto}
+  .strip button,.strip button:hover,.strip button[aria-pressed=true]{height:46px}
+  .strip button[aria-pressed=true]{transform:scale(1.1)}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

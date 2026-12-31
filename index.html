@@ -3,26 +3,191 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LeftKey</title>
-<meta name="description" content="A maintenance log for Porsche owners, for Android and iPhone.">
+<title>LeftKey: a maintenance log for Porsche owners</title>
+<meta name="description" content="LeftKey is a maintenance log for Porsche owners. Oil, brakes, tires, receipts and costs in one history that stays on your phone. The first car is free.">
+<meta name="theme-color" content="#C3161C">
 <meta name="apple-itunes-app" content="app-id=6852269190">
+<link rel="canonical" href="https://leftkey.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://leftkey.app/">
+<meta property="og:title" content="LeftKey: what color is your Porsche?">
+<meta property="og:description" content="LeftKey is a maintenance log for Porsche owners. Oil, brakes, tires, receipts and costs in one history that stays on your phone. The first car is free.">
+<meta property="og:image" content="https://leftkey.app/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/barlow-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="home.css">
+<script>
+// Language, before the first paint: ?lang=, then the old #zh link, then the browser.
+(function () { var q = new URLSearchParams(location.search).get('lang'); if (q ? q === 'zh' : location.hash === '#zh' || /^zh/i.test(navigator.language || '')) document.documentElement.lang = 'zh-Hant'; })();
+</script>
+<script src="home.js" defer></script>
 </head>
 <body>
-<header><svg viewBox="18 18 72 72" aria-hidden="true"><path fill="#0E0E10" d="M41 27H55V64H77V80H34V71.5L41 64.5V61L34 54V51.5L41 44.5V41L34 34Z"/></svg><a href="index.html">LeftKey</a><nav><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="#zh">中文</a></nav></header>
+
+<section class="pick" id="top">
+<div class="sweep" aria-hidden="true"><div class="shine"></div></div>
+<canvas class="flake" aria-hidden="true"></canvas>
+<svg class="panel" viewBox="0 0 1280 700" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity=".26"/></linearGradient><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E0E10" stop-opacity=".34"/><stop offset=".55" stop-color="#0E0E10" stop-opacity=".04"/><stop offset="1" stop-color="#0E0E10" stop-opacity=".16"/></linearGradient><linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<path d="M-100 236C100 236 600 234 860 223C1080 213 1250 160 1380 92V-60H-100Z" fill="url(#sky)"/>
+<path d="M-100 236C100 236 600 234 860 223C1080 213 1250 160 1380 92V760H-100Z" fill="url(#shade)"/>
+<clipPath id="crease"><path d="M-100 236C100 236 600 234 860 223C1080 213 1250 160 1380 92V97C1250 166 1080 220 860 230C600 241 100 242 -100 243Z"/></clipPath>
+<g clip-path="url(#crease)"><rect id="glint" x="-100" y="0" width="1100" height="400" fill="url(#edge)"/></g>
+</svg>
+<header class="top wide">
+<a class="logo" href="#top"><svg width="40" height="40" viewBox="18 18 72 72" aria-hidden="true"><path fill="currentColor" d="M41 27H55V64H77V80H34V71.5L41 64.5V61L34 54V51.5L41 44.5V41L34 34Z"/></svg>LeftKey</a>
+<a class="menu" href="#key"><span lang="en">The key</span><span lang="zh-Hant">鑰匙</span></a>
+<a class="menu" href="#log"><span lang="en">What it logs</span><span lang="zh-Hant">能記什麼</span></a>
+<a class="menu" href="#price"><span lang="en">Price</span><span lang="zh-Hant">費用</span></a>
+<a class="menu" lang="en" href="support.html">Support</a><a class="menu" lang="zh-Hant" href="support.html#zh">支援</a>
+<button type="button" id="lang"><span lang="en">中文</span><span lang="zh-Hant">English</span></button>
+</header>
+<div class="choose wide">
+<h1><span lang="en">What color is yours?</span><span lang="zh-Hant">您的保時捷是什麼顏色？</span></h1>
+<p class="lead"><span lang="en">LeftKey is a maintenance log for Porsche owners. The app takes on the paint of your car.</span><span lang="zh-Hant">LeftKey 是保時捷車主的保養紀錄 App，整個畫面會換成您的車身顏色。</span></p>
+<div class="name"><b>Guards Red</b><p>Indischrot  ·  027, 80K, 84A  ·  since 1974</p></div>
+<div class="strip"></div>
+<a class="btn" href="#key"><span id="go">See the key in Guards Red</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4V20M5 13L12 20L19 13"/></svg></a>
+</div>
+</section>
+
 <main>
-<h1>Every mile of your car, on record.</h1>
-<p>LeftKey is a maintenance log for Porsche owners: services, oil use, tire wear, repairs and receipts in one place. Your records stay on your phone.</p>
-<div class="card"><a href="https://apps.apple.com/us/app/leftkey-p-car-service-log/id6852269190"><strong>Download LeftKey for iPhone on the App Store</strong></a> (United States)<br>The Android version is in testing.<br>Questions: <a href="mailto:info@leftkey.app">info@leftkey.app</a></div>
-<p><a href="support.html">Support</a> · <a href="privacy.html">Privacy Policy</a></p>
-<section lang="zh-Hant" id="zh">
-<h1>愛車的每一哩，都有紀錄。</h1>
-<p>LeftKey 是給 Porsche 車主的保養紀錄 App：保養、機油消耗、輪胎磨損、維修和收據都在同一個地方。紀錄留在你的手機上。</p>
-<div class="card"><a href="https://apps.apple.com/us/app/leftkey-p-car-service-log/id6852269190"><strong>在 App Store 下載 iPhone 版 LeftKey</strong></a>（美國）<br>Android 版測試中。<br>聯絡我們：<a href="mailto:info@leftkey.app">info@leftkey.app</a></div>
-<p><a href="support.html">支援</a> · <a href="privacy.html">隱私權政策</a></p>
+<div class="keysec">
+<section class="hero wide" id="key">
+<h2><span lang="en">Every service cuts a notch.</span><span lang="zh-Hant">每次保養，<wbr>多一道齒。</span></h2>
+<div class="text">
+<p><span lang="en">This key is the history of your car. Oil, brakes, plugs, tires: each one is recorded at its mileage and stays on your phone. Drag the mileage to cut it yourself.</span><span lang="zh-Hant">這把鑰匙，就是愛車的履歷。機油、煞車、火星塞、輪胎，每一次都記在當時的里程上，留在您的手機裡。拖動里程，自己切切看。</span></p>
+<div class="get"><a class="btn" href="https://apps.apple.com/us/app/leftkey-p-car-service-log/id6852269190"><span lang="en">Get it on the App Store</span><span lang="zh-Hant">到 App Store 下載</span></a><span><span lang="en">Your first car is free.<br>Android is in testing.</span><span lang="zh-Hant">第一台車免費。<br>Android 版測試中。</span></span></div>
+</div>
+<div class="mach">
+<svg width="100%" height="344" role="img" aria-label="A key blade being cut. Each notch is a service at a certain mileage.">
+<g id="key-body" transform="translate(-560 0)">
+<path id="blade" fill="var(--key)" d="M-1600 200H541L587 246H613L659 200H709L737 228H763L791 200H831L887 256H913L969 200H1001L1037 236H1063L1099 200H1141L1187 246H1213L1259 200H1275L1347 272V318L1325 340H-1600Z"/>
+<path d="M-1600 302H1330" stroke="var(--p)" stroke-width="8" stroke-linecap="round"/>
+<g id="labels" text-anchor="middle" fill="var(--on)"></g>
+</g>
+<g id="cutter" transform="translate(640 246)" text-anchor="middle">
+<path d="M-13 0L-73 -60H-80A14 14 0 0 1 -94 -74V-152A14 14 0 0 1 -80 -166H80A14 14 0 0 1 94 -152V-74A14 14 0 0 1 80 -60H73L13 0Z" fill="var(--cut)"/>
+<text id="odo" y="-104" fill="var(--cuton)" font-size="50">58,400</text>
+<text id="unit" y="-76" fill="var(--cuton)" font-size="18">miles</text>
+<g class="chips" fill="var(--key)"><rect x="-10" y="-4" width="7" height="7" style="--dx:-70px;--dy:-46px"/><rect x="6" y="-4" width="6" height="6" style="--dx:84px;--dy:-34px;animation-delay:-.12s"/><rect x="-6" y="-4" width="5" height="5" style="--dx:-112px;--dy:-14px;animation-delay:-.24s"/><rect x="2" y="-4" width="8" height="8" style="--dx:58px;--dy:-70px;animation-delay:-.33s"/><rect x="0" y="-4" width="5" height="5" style="--dx:118px;--dy:-4px;animation-delay:-.42s"/></g>
+</g>
+</svg>
+<div class="wide"><div class="drag">
+<button type="button" id="replay" aria-label="Play again"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.6h4.6"/></svg></button>
+<label for="miles"><span lang="en">Drag the mileage</span><span lang="zh-Hant">拖動里程</span></label>
+<input id="miles" type="range" min="0" max="58400" step="100" value="58400">
+</div></div>
+</div>
+<div class="phone"><div class="stack">
+<div class="sc" style="--s:100%"><i></i><img data-s="1" src="img/en-1.webp" alt="LeftKey: all cars in the garage" data-en="LeftKey: all cars in the garage" data-zh="LeftKey：車庫裡所有的車" width="716" height="1434" loading="lazy" decoding="async"><img class="m1" data-s="1-text" src="img/en-1-text.webp" alt="" width="716" height="1434" loading="lazy" decoding="async"><img class="m2" data-s="1-text" src="img/en-1-text.webp" alt="" width="716" height="1434" loading="lazy" decoding="async"></div>
+<div class="sc" style="--s:22.04%"><i></i><img data-s="5" src="img/en-5.webp" alt="LeftKey: oil use per 1,000 miles" data-en="LeftKey: oil use per 1,000 miles" data-zh="LeftKey：機油消耗量" width="716" height="1434" loading="lazy" decoding="async"><img class="m1" data-s="5-text" src="img/en-5-text.webp" alt="" width="716" height="1434" loading="lazy" decoding="async"><img class="m2" data-s="5-text" src="img/en-5-text.webp" alt="" width="716" height="1434" loading="lazy" decoding="async"></div>
+<div class="sc" style="--s:0%"><i></i><img data-s="3" src="img/en-3.webp" alt="LeftKey: a receipt read and filled in" data-en="LeftKey: a receipt read and filled in" data-zh="LeftKey：讀出收據並自動填好" width="716" height="1434" loading="lazy" decoding="async"></div>
+<div class="sc" style="--s:0%"><i></i><img data-s="6" src="img/en-6.webp" alt="LeftKey: fault code P0300 looked up" data-en="LeftKey: fault code P0300 looked up" data-zh="LeftKey：查詢故障碼 P0300" width="716" height="1434" loading="lazy" decoding="async"><img class="m1" data-s="6-text" src="img/en-6-text.webp" alt="" width="716" height="1434" loading="lazy" decoding="async"><img class="m2" data-s="6-text" src="img/en-6-text.webp" alt="" width="716" height="1434" loading="lazy" decoding="async"></div>
+<div class="sc" style="--s:22.04%"><i></i><img data-s="4" src="img/en-4.webp" alt="LeftKey: tread depth of four tires" data-en="LeftKey: tread depth of four tires" data-zh="LeftKey：四輪胎紋深度" width="716" height="1434" loading="lazy" decoding="async"><img class="m1" data-s="4-text" src="img/en-4-text.webp" alt="" width="716" height="1434" loading="lazy" decoding="async"><img class="m2" data-s="4-text" src="img/en-4-text.webp" alt="" width="716" height="1434" loading="lazy" decoding="async"></div>
+<div class="sc now" style="--s:7.76%"><i></i><img data-s="7" src="img/en-7.webp" alt="LeftKey: the service history of a car" data-en="LeftKey: the service history of a car" data-zh="LeftKey：一台車的全部紀錄" width="716" height="1434" loading="lazy" decoding="async"><img class="m1" data-s="7-text" src="img/en-7-text.webp" alt="" width="716" height="1434" loading="lazy" decoding="async"><img class="m2" data-s="7-text" src="img/en-7-text.webp" alt="" width="716" height="1434" loading="lazy" decoding="async"></div>
+</div></div>
+</section>
+</div>
+
+<section class="log" id="log">
+<article class="row" data-in style="--z:46">
+<div class="spine"></div>
+<div class="text">
+<div class="miles"><span lang="en">12,400</span><span lang="zh-Hant">19,956</span><i></i></div>
+<h2><span lang="en">Know how much oil it uses</span><span lang="zh-Hant">吃多少機油，<wbr>您心裡有數</span></h2>
+<p><span lang="en">Log each top-up. LeftKey works out the use per 1,000 miles, compares it with the normal range for that engine, and tells you at what mileage the next quart will be gone.</span><span lang="zh-Hant">補了油就記一筆。LeftKey 算出每 1,000 公里用掉多少，和這具引擎的正常範圍比較，也告訴您大約開到幾公里又會少一公升。</span></p>
+</div>
+<div class="shot">
+<div class="phone"><div class="sc" style="--s:22.04%"><i></i><img data-s="5" src="img/en-5.webp" alt="LeftKey: oil use per 1,000 miles" data-en="LeftKey: oil use per 1,000 miles" data-zh="LeftKey：機油消耗量" width="716" height="1434" loading="lazy" decoding="async"><img class="m1" data-s="5-text" src="img/en-5-text.webp" alt="" width="716" height="1434" loading="lazy" decoding="async"><img class="m2" data-s="5-text" src="img/en-5-text.webp" alt="" width="716" height="1434" loading="lazy" decoding="async"></div></div>
+<div class="pop pop5"><img data-s="5" src="img/en-5.webp" alt="" width="716" height="1434" loading="lazy" decoding="async"></div>
+</div>
+</article>
+<article class="row" data-in style="--z:28">
+<div class="spine"></div>
+<div class="text">
+<div class="miles"><span lang="en">24,900</span><span lang="zh-Hant">40,073</span><i></i></div>
+<h2><span lang="en">Brakes done? Photograph the receipt</span><span lang="zh-Hant">煞車做完，<wbr>拍下收據就好</span></h2>
+<p><span lang="en">Date, mileage, shop, cost and work are read on your phone and filled in. Names, addresses and card numbers in the photo get covered. You check it, then save.</span><span lang="zh-Hant">日期、里程、店家、費用和項目都在手機上讀出並填好。照片裡的姓名、地址和卡號會被遮住。您核對過，再儲存。</span></p>
+</div>
+<div class="shot">
+<div class="phone"><div class="sc" style="--s:0%"><i></i><img data-s="3" src="img/en-3.webp" alt="LeftKey: a receipt read and filled in" data-en="LeftKey: a receipt read and filled in" data-zh="LeftKey：讀出收據並自動填好" width="716" height="1434" loading="lazy" decoding="async"></div></div>
+<div class="pop pop3"><img data-s="3" src="img/en-3.webp" alt="" width="716" height="1434" loading="lazy" decoding="async"></div>
+</div>
+</article>
+<article class="row" data-in style="--z:56">
+<div class="spine"></div>
+<div class="text">
+<div class="miles"><span lang="en">36,700</span><span lang="zh-Hant">59,063</span><i></i></div>
+<h2><span lang="en">Engine light on? Start with the code</span><span lang="zh-Hant">引擎燈亮了，<wbr>先查故障碼</span></h2>
+<p><span lang="en">Type in the code from your scan tool. See likely causes, what to check first, the parts, and where the information comes from. LeftKey does not connect to the car.</span><span lang="zh-Hant">輸入診斷器讀到的故障碼，就能看到可能原因、先檢查什麼、需要的零件和資料來源。LeftKey 不會連接車輛。</span></p>
+</div>
+<div class="shot">
+<div class="phone"><div class="sc" style="--s:0%"><i></i><img data-s="6" src="img/en-6.webp" alt="LeftKey: fault code P0300 looked up" data-en="LeftKey: fault code P0300 looked up" data-zh="LeftKey：查詢故障碼 P0300" width="716" height="1434" loading="lazy" decoding="async"><img class="m1" data-s="6-text" src="img/en-6-text.webp" alt="" width="716" height="1434" loading="lazy" decoding="async"><img class="m2" data-s="6-text" src="img/en-6-text.webp" alt="" width="716" height="1434" loading="lazy" decoding="async"></div></div>
+<div class="pop pop6"><img data-s="6" src="img/en-6.webp" alt="" width="716" height="1434" loading="lazy" decoding="async"></div>
+</div>
+</article>
+<article class="row" data-in style="--z:36">
+<div class="spine"></div>
+<div class="text">
+<div class="miles"><span lang="en">48,100</span><span lang="zh-Hant">77,409</span><i></i></div>
+<h2><span lang="en">Tread on every wheel</span><span lang="zh-Hant">四個輪子的胎紋，<wbr>分開記</span></h2>
+<p><span lang="en">Record the depth of all four. You see how much is left, which pair is worn, and an estimate of when to replace them.</span><span lang="zh-Hant">記下四輪的深度，就看得到還剩多少、哪一對該換，以及大約什麼時候要換。</span></p>
+</div>
+<div class="shot">
+<div class="phone"><div class="sc" style="--s:22.04%"><i></i><img data-s="4" src="img/en-4.webp" alt="LeftKey: tread depth of four tires" data-en="LeftKey: tread depth of four tires" data-zh="LeftKey：四輪胎紋深度" width="716" height="1434" loading="lazy" decoding="async"><img class="m1" data-s="4-text" src="img/en-4-text.webp" alt="" width="716" height="1434" loading="lazy" decoding="async"><img class="m2" data-s="4-text" src="img/en-4-text.webp" alt="" width="716" height="1434" loading="lazy" decoding="async"></div></div>
+<div class="pop pop4"><img data-s="4" src="img/en-4.webp" alt="" width="716" height="1434" loading="lazy" decoding="async"></div>
+</div>
+</article>
+<article class="row" data-in style="--z:46">
+<div class="spine"></div>
+<div class="text">
+<div class="miles"><span lang="en">58,400</span><span lang="zh-Hant">93,986</span><i></i></div>
+<h2><span lang="en">Sell it with the whole story</span><span lang="zh-Hant">賣車時，<wbr>履歷一起交出去</span></h2>
+<p><span lang="en">Share the history as a PDF or CSV. Or hand the car with its records to the next owner's LeftKey, as one file. You decide if costs and notes go along.</span><span lang="zh-Hant">把履歷分享成 PDF 或 CSV，或把車和紀錄做成一個檔案，交給下一位車主的 LeftKey。費用和備註要不要一起給，由您決定。</span></p>
+</div>
+<div class="shot">
+<div class="phone"><div class="sc" style="--s:7.76%"><i></i><img data-s="7" src="img/en-7.webp" alt="LeftKey: the service history of a car" data-en="LeftKey: the service history of a car" data-zh="LeftKey：一台車的全部紀錄" width="716" height="1434" loading="lazy" decoding="async"><img class="m1" data-s="7-text" src="img/en-7-text.webp" alt="" width="716" height="1434" loading="lazy" decoding="async"><img class="m2" data-s="7-text" src="img/en-7-text.webp" alt="" width="716" height="1434" loading="lazy" decoding="async"></div></div>
+<div class="pop pop7"><div class="sc" style="--s:7.76%"><i></i><img data-s="7" src="img/en-7.webp" alt="" width="716" height="1434" loading="lazy" decoding="async"><img class="m1" data-s="7-text" src="img/en-7-text.webp" alt="" width="716" height="1434" loading="lazy" decoding="async"><img class="m2" data-s="7-text" src="img/en-7-text.webp" alt="" width="716" height="1434" loading="lazy" decoding="async"></div></div>
+</div>
+</article>
+</section>
+
+<section class="price" id="price">
+<div class="wide">
+<div>
+<h2><span lang="en">The first car is free. For good.</span><span lang="zh-Hant">第一台車免費，沒有期限。</span></h2>
+<p><span lang="en">More cars cost one payment of $14.99 in the United States. It is not a subscription.</span><span lang="zh-Hant">要加更多車，付一次 $14.99（美國售價）就好，不是訂閱。</span></p>
+</div>
+<ul>
+<li><span lang="en">No account, no ads</span><span lang="zh-Hant">不用帳號，沒有廣告</span></li>
+<li><span lang="en">Records and photos stay on your phone</span><span lang="zh-Hant">紀錄和照片都留在您的手機上</span></li>
+<li><span lang="en">Back up to a file, restore on any phone</span><span lang="zh-Hant">做成備份檔，換手機也能還原</span></li>
+<li><span lang="en">Six languages, miles or kilometers</span><span lang="zh-Hant">六種語言，英里或公里都行</span></li>
+</ul>
+</div>
+</section>
+
+<section class="start" data-in>
+<div class="wide">
+<svg class="turn" width="240" height="260" viewBox="32 25 47 57" aria-hidden="true"><path fill="var(--key)" d="M41 27H55V64H77V80H34V71.5L41 64.5V61L34 54V51.5L41 44.5V41L34 34Z"/></svg>
+<div>
+<h2><span lang="en">Start with today's mileage.</span><span lang="zh-Hant">從今天的里程<wbr>開始記。</span></h2>
+<a class="btn" href="https://apps.apple.com/us/app/leftkey-p-car-service-log/id6852269190"><span lang="en">Get it on the App Store</span><span lang="zh-Hant">到 App Store 下載</span></a>
+</div>
+</div>
 </section>
 </main>
-<footer>LeftKey is an independent app. Porsche is a trademark of Dr. Ing. h.c. F. Porsche AG. LeftKey is not affiliated with, sponsored by or endorsed by Porsche AG.<br>LeftKey 是獨立的 App，與 Porsche AG 沒有關聯，也未獲其贊助或認可。<br>iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</footer>
+
+<footer>
+<div class="wide">
+<p><span lang="en">LeftKey is an independent app. Porsche is a trademark of Dr. Ing. h.c. F. Porsche AG. LeftKey is not affiliated with, sponsored by or endorsed by Porsche AG. iPhone and App Store are trademarks of Apple Inc., registered in the U.S. and other countries. Paint colors on screen are approximations. The cars, shops and numbers shown are examples.</span><span lang="zh-Hant">LeftKey 是獨立的 App。Porsche 是 Dr. Ing. h.c. F. Porsche AG 的商標。LeftKey 與 Porsche AG 沒有關聯，也未獲其贊助或認可。iPhone 和 App Store 是 Apple Inc. 在美國和其他國家註冊的商標。螢幕上的車身顏色是近似色。畫面中的車輛、店家和數字都是範例。</span></p>
+<nav><a lang="en" href="support.html">Support</a><a lang="zh-Hant" href="support.html#zh">支援</a><a lang="en" href="privacy.html">Privacy</a><a lang="zh-Hant" href="privacy.html#zh">隱私權政策</a><a href="mailto:info@leftkey.app">info@leftkey.app</a></nav>
+</div>
+</footer>
+
 </body>
 </html>
